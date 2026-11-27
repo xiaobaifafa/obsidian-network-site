@@ -70,8 +70,10 @@ export default defineEventHandler(async (event) => {
     const plans = rawPlans.filter(plan => plan.show !== false && plan.show !== 0 && plan.show !== '0' && String(plan.show).toLowerCase() !== 'false').map(mapPlan)
     if (!plans.length) throw new Error('接口返回了套餐，但没有可展示的套餐')
     return { success: true, plans, updatedAt: new Date().toISOString() }
-  } catch (error: any) {
+  } catch (error: unknown) {
+    // Keep upstream diagnostics in server logs; never expose internal URLs or errors to visitors.
+    console.error('[plans] Failed to load live plans:', error)
     setResponseStatus(event, 200)
-    return { success: false, plans: [], error: '暂时无法获取实时套餐信息。官网其他内容不受影响，请稍后重试。', detail: String(error?.message ?? error) }
+    return { success: false, plans: [], error: '暂时无法获取实时套餐信息。官网其他内容不受影响，请稍后重试。' }
   }
 })

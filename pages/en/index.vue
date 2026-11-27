@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { locale, localePath } = useSitePreferences()
-usePageSeo(computed(() => locale.value === 'zh' ? '跨境网络服务与精品线路' : 'Cross-border Network Services and Routes'), computed(() => locale.value === 'zh' ? '黑曜网络提供多地区网络线路资源与实时套餐信息，介绍 IEPL、CN2 GIA、联通 9929、CMI 等线路类型，并提供套餐选择、客户端使用和连接排查指南。' : 'Explore regional network resources, live plans, route information and practical setup guides from Obsidian Network.'), '/en')
+usePageSeo(computed(() => locale.value === 'zh' ? '跨境网络服务与精品线路' : 'Cross-border Network Services and Premium Routes'), computed(() => locale.value === 'zh' ? '黑曜网络提供多地区网络线路资源与实时套餐信息，介绍 IEPL、CN2 GIA、联通 9929、CMI 等线路类型，并提供套餐选择、客户端使用和连接排查指南。' : 'Explore cross-border network services, regional route resources, live plans and practical setup guides from Obsidian Network.'), '/en')
 const regions = ['香港', '日本', '新加坡', '美国', '台湾', '韩国']
 const regionNames = ['Hong Kong', 'Japan', 'Singapore', 'United States', 'Taiwan', 'South Korea']
 </script>
@@ -9,7 +9,7 @@ const regionNames = ['Hong Kong', 'Japan', 'Singapore', 'United States', 'Taiwan
   <section class="hero"><div class="hero-grid wrap">
     <div class="hero-copy"><div class="hero-kicker"><span class="pulse-dot"></span> NETWORK, WITHOUT BORDERS <span class="kicker-line"></span></div>
       <h1 v-if="locale === 'zh'">让连接<br/>回归<span class="hero-highlight">简单</span><span class="hero-period">.</span></h1>
-      <h1 v-else>Make<br/>connection<br/><span class="hero-highlight">simple</span><span class="hero-period">.</span></h1>
+      <h1 v-else>Cross-border<br/>network, made<br/><span class="hero-highlight">simple</span><span class="hero-period">.</span></h1>
       <p class="hero-lead">{{ locale === 'zh' ? '专注优质跨境网络体验。以多类型线路资源，为日常连接、数字工作与跨境信息访问提供更多选择。' : 'A considered cross-border network experience, with route options for everyday browsing, digital work and global information access.' }}</p>
       <div class="hero-actions"><a class="button-primary" href="#plans">{{ locale === 'zh' ? '探索套餐' : 'Explore plans' }} <span>↘</span></a><NuxtLink class="button-secondary" :to="localePath('/routes')">{{ locale === 'zh' ? '了解线路' : 'Explore routes' }} <span>↗</span></NuxtLink></div>
       <div class="hero-meta"><span>BUILT FOR EVERYDAY CONNECTION</span><span>01 — 06 / REGIONS</span></div>
