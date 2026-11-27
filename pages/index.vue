@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { locale } = useSitePreferences()
-usePageSeo(computed(() => locale.value === 'zh' ? '专注优质跨境网络体验' : 'Thoughtful Cross-border Connectivity'), computed(() => locale.value === 'zh' ? '黑曜网络提供多类型跨境网络线路资源与动态套餐信息，了解精品线路、AI 服务、跨境网络及流媒体使用场景。' : 'Explore network resources and live plans for global connectivity, AI workflows and streaming.'), '/')
+usePageSeo(computed(() => locale.value === 'zh' ? '跨境网络服务与精品线路' : 'Cross-border Network Services and Routes'), computed(() => locale.value === 'zh' ? '黑曜网络提供多地区网络线路资源与实时套餐信息，介绍 IEPL、CN2 GIA、联通 9929、CMI 等线路类型，并提供套餐选择、客户端使用和连接排查指南。' : 'Explore regional network resources, live plans, route information and practical setup guides from Obsidian Network.'), '/')
 const regions = ['香港', '日本', '新加坡', '美国', '台湾', '韩国']
 const regionNames = ['Hong Kong', 'Japan', 'Singapore', 'United States', 'Taiwan', 'South Korea']
 </script>
