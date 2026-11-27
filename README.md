@@ -44,3 +44,28 @@ Nuxt 3 + Vue 3 + TypeScript 官网。导航、服务入口、注册入口、套�
 `/`、`/routes`、`/ai`、`/cross-border`、`/streaming`、`/tutorials`、`/help`、`/about`、`/refund-policy`、`/terms`、`/privacy-policy`，以及 `/sitemap.xml`、`/robots.txt`。
 
 本项目不自动修改线上 DNS、Nginx、Cloudflare 或 XBoard 配置。
+
+## 语言版本与搜索引擎收录
+
+- 中文页面使用根路径，例如 `/`、`/routes`。
+- 英文页面使用 `/en` 前缀，例如 `/en`、`/en/routes`。
+- 语言切换根据当前页面路径切换到对应语言版本；URL 是语言版本的权威来源，Cookie 只用于记住偏好，不再让同一 URL 根据 Cookie 输出不同语言内容。
+- 每个语言版本输出独立 canonical，并互相输出 `hreflang`（`zh-CN`、`en` 和 `x-default`）。
+- Sitemap 同时列出中文与英文页面。新增页面时，必须同时补充 `data/pages.ts` 和 `data/pages.en.ts`，并确认两者 slug 一致。
+
+## 服务端配置与公开配置边界
+
+- `public/site-config.json` 是静态公开文件，只保留浏览器需要的站点名称、登录/注册/购买入口、登录候选域名和套餐 API 路径。
+- 套餐上游主机地址只放在项目根目录的 `config/site-config.json`，不要复制到 `public/site-config.json`。
+- `/api/site-config` 只返回浏览器所需字段，不返回套餐上游主机地址。
+- 如果部署环境不使用根目录配置文件，可通过服务端环境变量 `NUXT_PLANS_API_BASE_URL` 指定套餐上游主机；不要使用 `NUXT_PUBLIC_*` 前缀。
+- 套餐数据仍由服务端 `/api/plans` 获取，前端不应直接请求上游主机。
+
+## 自动化质量检查
+
+GitHub Actions 在 Pull Request 和指定分支 push 时运行：
+- `npm ci`
+- `npm run typecheck`
+- `npm run build`
+
+Node.js 版本固定为 22.22.0，以满足当前锁定依赖的最低版本要求。
