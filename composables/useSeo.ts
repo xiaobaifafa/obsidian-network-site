@@ -9,7 +9,7 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
   const brand = computed(() => siteConfig.value?.site.name || '黑曜网络')
   const baseUrl = computed(() => String(siteConfig.value?.site.url || runtime.public.siteUrl || '').replace(/\/$/, ''))
   const canonical = computed(() => `${baseUrl.value}${pathValue.value}`)
-  const chinesePath = computed(() => pathValue.value.replace(/^\\/en(?=\\/|$)/, '') || '/')
+  const chinesePath = computed(() => pathValue.value.replace(/^\/en(?=\/|$)/, '') || '/')
   const englishPath = computed(() => pathValue.value.startsWith('/en/') || pathValue.value === '/en'
     ? pathValue.value
     : pathValue.value === '/' ? '/en' : `/en${pathValue.value}`)
