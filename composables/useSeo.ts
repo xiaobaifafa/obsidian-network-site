@@ -19,7 +19,8 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
     ogSiteName: () => brand.value,
     ogLocale: () => locale.value === 'zh' ? 'zh_CN' : 'en_US',
     ogImage: () => siteConfig.value?.site.url ? `${siteConfig.value.site.url.replace(/\/$/, '')}/brand-icon.png` : undefined,
-    twitterCard: 'summary',
+    ogImageAlt: () => `${brand.value} brand mark`,
+    twitterCard: 'summary_large_image',
     robots: 'index,follow'
   })
   useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
