@@ -33,7 +33,7 @@ const themeLabel = computed(() => theme.value === 'system' ? (locale.value === '
 <template>
 <header class="site-header">
   <div class="header-inner wrap">
-    <NuxtLink to="/" class="brand" :aria-label="locale === 'zh' ? `${config?.site.name || '黑曜网络'}首页` : `${config?.site.name || 'Obsidian Network'} home`">
+    <NuxtLink :to="localePath('/')" class="brand" :aria-label="locale === 'zh' ? `${config?.site.name || '黑曜网络'}首页` : `${config?.site.name || 'Obsidian Network'} home`">
       <img class="brand-logo" src="/brand-icon.png" alt="" width="38" height="38" />
       <span class="brand-name">{{ config?.site.name || '黑曜网络' }}</span>
     </NuxtLink>
