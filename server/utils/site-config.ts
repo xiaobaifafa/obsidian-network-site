@@ -31,6 +31,6 @@ export async function readSiteConfig(): Promise<SiteConfig> {
   const domains = Array.isArray(parsed.service?.loginDomains) ? parsed.service.loginDomains.map(safeUrl).filter(Boolean) : []
   return {
     site: { name: String(parsed.site?.name || fallback.site.name), brandName: String(parsed.site?.brandName || fallback.site.brandName), url: safeUrl(parsed.site?.url), description: String(parsed.site?.description || '') },
-    service: { loginUrl: safeUrl(parsed.service?.loginUrl), purchaseUrl: safeUrl(parsed.service?.purchaseUrl), registerUrl: safeUrl(parsed.service?.registerUrl), loginDomains: domains, plansApiBaseUrl: safeUrl(parsed.service?.plansApiBaseUrl), plansApiPath: safePath(parsed.service?.plansApiPath) }
+    service: { loginUrl: safeUrl(parsed.service?.loginUrl), purchaseUrl: safeUrl(parsed.service?.purchaseUrl), registerUrl: safeUrl(parsed.service?.registerUrl), loginDomains: domains, plansApiBaseUrl: safeUrl(parsed.service?.plansApiBaseUrl) || safeUrl(process.env.NUXT_PLANS_API_BASE_URL), plansApiPath: safePath(parsed.service?.plansApiPath) }
   }
 }
