@@ -8,6 +8,7 @@
 6. 启动：`node .output/server/index.mjs`（默认端口 3000）。
 7. 运行环境必须保留 `public/site-config.json`；若只部署 `.output`，请将配置文件放到 `.output/public/site-config.json`。
 8. 修改运行时配置后重启 Node 服务即可，无需重新构建。
+9. 每次完成代码部署并确认新版本已正常启动后，在项目根目录执行 `npm run indexnow`，从线上 `https://lxiaohei.com/sitemap.xml` 读取 URL 并通知 IndexNow。HTTP 200 或 202 均表示已接收提交；这不代表页面已被收录。
 
 ## 上线验收
 
