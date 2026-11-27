@@ -4,7 +4,7 @@ const menuOpen = ref(false)
 const { data: config } = usePublicSiteConfig()
 const { buildRegisterUrl } = useInviteCode()
 const registerHref = computed(() => buildRegisterUrl(config.value?.service.registerUrl))
-const { locale, theme, toggleLocale, toggleTheme } = useSitePreferences()
+const { locale, theme, localePath, toggleLocale, toggleTheme } = useSitePreferences()
 const workingLoginUrl = ref('')
 let probeSequence = 0
 watch(() => config.value?.service.loginDomains, async (domains) => {
@@ -23,9 +23,9 @@ watch(() => config.value?.service.loginDomains, async (domains) => {
   }
 }, { immediate: true })
 const links = computed(() => locale.value === 'zh' ? [
-  { label: '精品线路', to: '/routes' }, { label: 'AI 服务', to: '/ai' }, { label: '跨境网络', to: '/cross-border' }, { label: '流媒体', to: '/streaming' }, { label: '使用教程', to: '/tutorials' }, { label: '帮助中心', to: '/help' }
+  { label: '精品线路', to: localePath('/routes') }, { label: 'AI 服务', to: localePath('/ai') }, { label: '跨境网络', to: localePath('/cross-border') }, { label: '流媒体', to: localePath('/streaming') }, { label: '使用教程', to: localePath('/tutorials') }, { label: '帮助中心', to: localePath('/help') }
 ] : [
-  { label: 'Routes', to: '/routes' }, { label: 'AI Services', to: '/ai' }, { label: 'Global Network', to: '/cross-border' }, { label: 'Streaming', to: '/streaming' }, { label: 'Guides', to: '/tutorials' }, { label: 'Help', to: '/help' }
+  { label: 'Routes', to: localePath('/routes') }, { label: 'AI Services', to: localePath('/ai') }, { label: 'Global Network', to: localePath('/cross-border') }, { label: 'Streaming', to: localePath('/streaming') }, { label: 'Guides', to: localePath('/tutorials') }, { label: 'Help', to: localePath('/help') }
 ])
 watch(() => route.fullPath, () => { menuOpen.value = false })
 const themeLabel = computed(() => theme.value === 'system' ? (locale.value === 'zh' ? '切换到深色' : 'Switch to dark') : theme.value === 'dark' ? (locale.value === 'zh' ? '切换到浅色' : 'Switch to light') : (locale.value === 'zh' ? '恢复跟随系统' : 'Follow system'))
@@ -55,7 +55,7 @@ const themeLabel = computed(() => theme.value === 'system' ? (locale.value === '
   </div>
   <nav v-if="menuOpen" id="mobile-navigation" class="mobile-nav wrap" :aria-label="locale === 'zh' ? '移动导航' : 'Mobile navigation'">
     <NuxtLink v-for="item in links" :key="item.to" :to="item.to">{{ item.label }} <span>↗</span></NuxtLink>
-    <NuxtLink to="/about">{{ locale === 'zh' ? '关于我们' : 'About' }}</NuxtLink>
+    <NuxtLink :to="localePath('/about')">{{ locale === 'zh' ? '关于我们' : 'About' }}</NuxtLink>
   </nav>
 </header>
 </template>
