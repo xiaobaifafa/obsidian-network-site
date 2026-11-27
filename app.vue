@@ -10,7 +10,7 @@ const organizationSchema = computed(() => JSON.stringify({
       name: siteConfig.value?.site.name || '黑曜网络',
       alternateName: siteConfig.value?.site.brandName || 'OBSIDIAN NETWORK',
       url: siteConfig.value?.site.url || 'https://lxiaohei.com',
-      logo: `${(siteConfig.value?.site.url || 'https://lxiaohei.com').replace(/\\/$/, '')}/brand-icon.png`,
+      logo: `${(siteConfig.value?.site.url || 'https://lxiaohei.com').replace(/\/$/, '')}/brand-icon.png`,
       email: 'admin@lxiaohei.com',
       description: siteConfig.value?.site.description || '跨境网络服务与多地区线路资源。'
     },
