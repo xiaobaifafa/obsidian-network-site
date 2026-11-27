@@ -19,9 +19,9 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
     { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl.value}${chinesePath.value}` }
   ])
   useSeoMeta({
-    title: () => `${titleValue.value}｜${brand.value}`,
+    title: () => locale.value === 'zh' ? `${titleValue.value}｜${brand.value}` : `${titleValue.value} | ${brand.value}`,
     description: () => descriptionValue.value,
-    ogTitle: () => `${titleValue.value}｜${brand.value}`,
+    ogTitle: () => locale.value === 'zh' ? `${titleValue.value}｜${brand.value}` : `${titleValue.value} | ${brand.value}`,
     ogDescription: () => descriptionValue.value,
     ogType: 'website',
     ogUrl: () => canonical.value,
@@ -32,5 +32,18 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
     twitterCard: 'summary_large_image',
     robots: 'index,follow'
   })
-  useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }, ...languageAlternates.value] }))
+  const webPageSchema = computed(() => JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: titleValue.value,
+    description: descriptionValue.value,
+    url: canonical.value,
+    inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en',
+    isPartOf: { '@id': `${baseUrl.value}/#website` },
+    publisher: { '@id': `${baseUrl.value}/#organization` }
+  }))
+  useHead(() => ({
+    link: [{ rel: 'canonical', href: canonical.value }, ...languageAlternates.value],
+    script: [{ type: 'application/ld+json', innerHTML: webPageSchema.value }]
+  }))
 }
