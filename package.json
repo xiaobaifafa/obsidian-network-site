@@ -1,0 +1,26 @@
+{
+  "name": "obsidian-network-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --host 0.0.0.0",
+    "build": "nuxt build",
+    "preview": "node .output/server/index.mjs",
+    "postinstall": "nuxt prepare",
+    "typecheck": "nuxt typecheck"
+  },
+  "dependencies": {
+    "@nuxtjs/sitemap": "^7.4.3",
+    "nuxt": "^3.17.5",
+    "parse5": "^7.3.0",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.10",
+    "typescript": "^5.8.3",
+    "vue-tsc": "^2.2.8"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
