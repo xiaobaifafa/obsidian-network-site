@@ -5,7 +5,7 @@ const { data: config } = usePublicSiteConfig()
 const { buildRegisterUrl } = useInviteCode()
 const registerHref = computed(() => buildRegisterUrl(config.value?.service.registerUrl))
 const { locale } = useSitePreferences()
-const { data, pending, error, refresh } = useFetch<{ success: boolean; plans: Plan[]; error?: string; detail?: string; updatedAt?: string }>('/api/plans', {
+const { data, pending, error, refresh } = useFetch<{ success: boolean; plans: Plan[]; error?: string; updatedAt?: string }>('/api/plans', {
   server: true, lazy: false, immediate: true, timeout: 20000, retry: 0,
   default: () => ({ success: false, plans: [] })
 })
