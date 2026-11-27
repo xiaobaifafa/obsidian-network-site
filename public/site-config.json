@@ -12,7 +12,5 @@
     "loginDomains": [
       "https://lxhei.top"
     ],
-    "plansApiPath": "/gateway/x7k9/guest/plan/fetch",
-    "plansApiBaseUrl": "https://lxiaohei.org"
   }
 }
