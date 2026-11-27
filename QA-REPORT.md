@@ -40,3 +40,31 @@
 - 注册 URL 生成逻辑：手动验证有邀请码时生成 `https://lxhei.top/#/register?code=fkGSKvlz`；无邀请码时生成 `https://lxhei.top/#/register`。
 - 完整 Nuxt 构建尚未通过验证：当前执行环境 Node.js 为 22.16.0，而锁定依赖 `chokidar@6.0.0` 要求 Node.js >=22.22；`npm ci` 在当前执行环境超时。未将其描述为构建通过。
 - 本压缩包不包含 XBoard 前端源码，因此本轮只能确认官网正确生成 `#/register?code=...` 链接，尚不能验证 XBoard 注册页面是否读取该值并在注册 API 请求中提交原生邀请码。需要用实际 XBoard 前端完成端到端测试。
+
+## SEO 深度优化追加记录（2026-11-27）
+
+### 中英文独立 URL
+- 新增英文首页 `/en` 和英文内容页 `/en/:slug`；原有根路径保持中文。
+- 语言切换按当前页面映射中英文 URL，保留查询参数和 hash。
+- SEO composable 输出每个页面的 canonical、zh-CN/en/x-default hreflang，以及 WebPage JSON-LD。
+- Sitemap 同时包含中文与英文页面。
+- 页眉、页脚、首页卡片和面包屑内部链接按当前语言生成目标路径。
+
+### 内容实用性
+- 扩充线路测试方法，说明延迟、丢包、吞吐量的区别，并提醒 ICMP 中间跳超时不能直接等同于业务故障。
+- 补充本地网络与远端问题的区分方法。
+- 扩充 AI 平台连接、账号资格与服务故障的区分排查。
+- 扩充流媒体设备差异和播放失败定位方法。
+- 补充订阅凭据保护、故障反馈信息和支持排查清单。
+- 修正退款政策描述中的重复措辞。
+
+### 公开配置最小化
+- `/api/site-config` 仅返回浏览器需要的站点和登录/注册/购买入口。
+- 从 `public/site-config.json` 移除套餐上游主机地址；保留服务端需要的 API 路径。
+- 服务端支持通过 `NUXT_PLANS_API_BASE_URL` 配置上游地址，且不使用 public 环境变量。
+- `config/site-config.json` 仍保留部署所需的服务端上游配置。
+
+### 自动化验证
+- 新增 GitHub Actions：安装锁定依赖、运行 TypeScript 检查和 Nuxt 生产构建。
+- CI 结果以最新分支提交对应的 workflow run 为准；在完成运行前，不声明构建通过。
+- 本轮尚未进行生产部署，也未修改 Nginx、Cloudflare、XBoard 后端或节点。
