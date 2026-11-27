@@ -40,7 +40,24 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
     url: canonical.value,
     inLanguage: locale.value === 'zh' ? 'zh-CN' : 'en',
     isPartOf: { '@id': `${baseUrl.value}/#website` },
-    publisher: { '@id': `${baseUrl.value}/#organization` }
+    publisher: { '@id': `${baseUrl.value}/#organization` },
+    breadcrumb: {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: locale.value === 'zh' ? '首页' : 'Home',
+          item: `${baseUrl.value}${locale.value === 'zh' ? '/' : '/en'}`
+        },
+        ...(pathValue.value === '/' || pathValue.value === '/en' ? [] : [{
+          '@type': 'ListItem',
+          position: 2,
+          name: titleValue.value,
+          item: canonical.value
+        }])
+      ]
+    }
   }))
   useHead(() => ({
     link: [{ rel: 'canonical', href: canonical.value }, ...languageAlternates.value],
