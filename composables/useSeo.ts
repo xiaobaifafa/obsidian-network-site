@@ -9,6 +9,15 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
   const brand = computed(() => siteConfig.value?.site.name || '黑曜网络')
   const baseUrl = computed(() => String(siteConfig.value?.site.url || runtime.public.siteUrl || '').replace(/\/$/, ''))
   const canonical = computed(() => `${baseUrl.value}${pathValue.value}`)
+  const chinesePath = computed(() => pathValue.value.replace(/^\\/en(?=\\/|$)/, '') || '/')
+  const englishPath = computed(() => pathValue.value.startsWith('/en/') || pathValue.value === '/en'
+    ? pathValue.value
+    : pathValue.value === '/' ? '/en' : `/en${pathValue.value}`)
+  const languageAlternates = computed(() => [
+    { rel: 'alternate', hreflang: 'zh-CN', href: `${baseUrl.value}${chinesePath.value}` },
+    { rel: 'alternate', hreflang: 'en', href: `${baseUrl.value}${englishPath.value}` },
+    { rel: 'alternate', hreflang: 'x-default', href: `${baseUrl.value}${chinesePath.value}` }
+  ])
   useSeoMeta({
     title: () => `${titleValue.value}｜${brand.value}`,
     description: () => descriptionValue.value,
@@ -23,5 +32,5 @@ export function usePageSeo(title: string | Ref<string>, description: string | Re
     twitterCard: 'summary_large_image',
     robots: 'index,follow'
   })
-  useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }] }))
+  useHead(() => ({ link: [{ rel: 'canonical', href: canonical.value }, ...languageAlternates.value] }))
 }
