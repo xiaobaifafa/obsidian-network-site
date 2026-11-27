@@ -7,7 +7,8 @@
     "build": "nuxt build",
     "preview": "node .output/server/index.mjs",
     "postinstall": "nuxt prepare",
-    "typecheck": "nuxt typecheck"
+    "typecheck": "nuxt typecheck",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@nuxtjs/sitemap": "^7.4.3",
