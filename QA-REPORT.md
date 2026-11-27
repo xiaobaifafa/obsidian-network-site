@@ -68,3 +68,12 @@
 - 新增 GitHub Actions：安装锁定依赖、运行 TypeScript 检查和 Nuxt 生产构建。
 - CI 结果以最新分支提交对应的 workflow run 为准；在完成运行前，不声明构建通过。
 - 本轮尚未进行生产部署，也未修改 Nginx、Cloudflare、XBoard 后端或节点。
+
+## 最新 CI 验收（2026-11-27）
+
+- 最新提交：`c4db3aef9f3c9715d4be970899149247867bbe3e`
+- GitHub Actions：`npm ci`、`npm run typecheck)、`npm run build` 全部通过。
+- 中文与英文内容页 slug 数量均为 10，未发现缺失或多余的语言页面。
+- `public/site-config.json` JSON 解析通过，且不含 `plansApiBaseUrl`。
+- `/api/site-config` 仅输出浏览器必需字段；套餐上游地址保留在服务端配置。
+- 生产站点尚未部署本分支，因此线上 URL、SSR HTML、Sitemap 和 robots 的最终验收仍需在部署后进行。
