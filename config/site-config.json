@@ -3,14 +3,14 @@
     "name": "黑曜网络",
     "brandName": "OBSIDIAN NETWORK",
     "url": "https://lxiaohei.com",
-    "description": "黑曜网络提供多地区网络线路资源与实时套餐信息，并提供线路介绍、套餐选择和使用指南。"
+    "description": "专注优质跨境网络体验。"
   },
   "service": {
-    "loginUrl": "https://lxhei.top",
-    "purchaseUrl": "https://lxhei.top",
-    "registerUrl": "https://lxhei.top/#/register",
+    "loginUrl": "https://lxiaohei.org",
+    "purchaseUrl": "https://lxiaohei.org",
+    "registerUrl": "https://lxiaohei.org/#/register",
     "loginDomains": [
-      "https://lxhei.top"
+      "https://lxiaohei.org"
     ],
     "plansApiPath": "/gateway/x7k9/guest/plan/fetch",
     "plansApiBaseUrl": "https://lxiaohei.org"
