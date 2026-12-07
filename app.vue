@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const { data: siteConfig } = usePublicSiteConfig()
-const { locale, theme } = useSitePreferences()
+const { locale } = useSitePreferences()
 const organizationSchema = computed(() => JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -25,8 +25,11 @@ const organizationSchema = computed(() => JSON.stringify({
   ]
 }))
 useHead(() => ({
-  htmlAttrs: { lang: locale.value === 'zh' ? 'zh-CN' : 'en', 'data-theme': theme.value },
-  meta: [{ name: 'color-scheme', content: theme.value === 'system' ? 'light dark' : theme.value }, { name: 'theme-color', content: theme.value === 'dark' ? '#17151c' : '#f8f7fa' }],
+  htmlAttrs: { lang: locale.value === 'zh' ? 'zh-CN' : 'en', 'data-theme': 'dark' },
+  meta: [
+    { name: 'color-scheme', content: 'dark' },
+    { name: 'theme-color', content: '#07070b' }
+  ],
   script: [{ type: 'application/ld+json', innerHTML: organizationSchema.value }]
 }))
 </script>
