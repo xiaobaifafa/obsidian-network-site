@@ -194,3 +194,72 @@ html[data-theme="dark"] .plan-card.featured{background:#302a37;border-color:#4a4
 @media(max-width:390px){
   .header-cta.header-cta-login,.header-cta.header-cta-register{width:auto;min-width:54px;padding-inline:7px}
 }
+
+
+/* Obsidian dark-violet visual system — shared across home, articles and policy pages */
+:root {
+  color-scheme: dark;
+  --paper: #07070b;
+  --ink: #f4f1fa;
+  --muted: #a7a0b5;
+  --line: rgba(255,255,255,.10);
+  --acid: #a855f7;
+  --white: #111019;
+}
+html, body { background: #07070b; color: #f4f1fa; }
+body {
+  background-image:
+    radial-gradient(ellipse 78% 38% at 50% -8%, rgba(124,58,237,.20), transparent 68%),
+    radial-gradient(rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+.site-header { background: rgba(7,7,11,.86); border-color: var(--line); }
+.desktop-nav a, .hero-kicker, .eyebrow, .art-label, .hero-bottom,
+.page-hero-foot, .article-index, .footer-bottom { color: #a7a0b5; }
+.desktop-nav a:hover, .desktop-nav a.active, .hero-bottom b { color: #f4f1fa; }
+.header-cta { background: #a855f7; color: #fff; }
+.header-cta span, .hero-period, .scroll-cue i, .arrow-link span { color: #c084fc; }
+.hero { background:
+  radial-gradient(ellipse at 78% 44%, rgba(124,58,237,.18), transparent 34%),
+  #07070b; border-color: var(--line); }
+.hero-lead, .intro-bottom p, .section-heading p, .regions-inner>div>p,
+.feature-card p, .plan-state, .plan-no-description, .plans-footnote,
+.article-section p, .article-section li, .article-contact p { color: #aaa4b8; }
+.button-secondary, .arrow-link { border-color: rgba(255,255,255,.20); }
+.ticker { background: #120d1c; color: #c084fc; }
+.intro-main h2 span { color: #9e96ad; }
+.feature-section { background: #0d0b13; }
+.feature-card, .plan-card { background: #12101a; color: #f4f1fa; border-color: var(--line); }
+.feature-card:hover { background: #1a1424; }
+.feature-large { background: linear-gradient(145deg,#7c3aed,#a855f7); color: #fff; }
+.feature-card p, .feature-number, .section-count { color: #aaa4b8; }
+.feature-large p, .feature-large .feature-number { color: rgba(255,255,255,.78); }
+.plan-card.featured { background: #21152f; border-color: rgba(168,85,247,.55); }
+.plan-specs > div { border-color: var(--line); }
+.plan-specs span, .year-price, .data-time { color: #aaa4b8; }
+.plan-details { border-color: var(--line); }
+.plan-state { background: #12101a; border-color: var(--line); }
+.regions-section { background: #0b0910; }
+.region-list > div { border-color: var(--line); }
+.region-list b { color: #f4f1fa; }
+.home-faq-section { background: #0d0b13; }
+.home-faq-grid details { border-color: var(--line); }
+.home-faq-grid summary { color: #f4f1fa; }
+.home-faq-grid details p { color: #aaa4b8; }
+.closing-card { background: radial-gradient(ellipse at 80% 15%,rgba(168,85,247,.22),transparent 45%), #12101a; border: 1px solid var(--line); }
+.closing-card h2, .closing-card p { color: #f4f1fa; }
+.content-page { background: transparent; }
+.page-hero { border-color: var(--line); }
+.page-hero h1, .article-section h2 { color: #f4f1fa; }
+.page-hero p, .page-content aside a { color: #aaa4b8; }
+.page-content aside { border-color: var(--line); }
+.article-section { border-color: var(--line); }
+.article-contact { background: #12101a; border: 1px solid var(--line); }
+.site-footer { background: #050508; border-color: var(--line); }
+.site-footer p, .footer-col a { color: #aaa4b8; }
+.footer-col b { color: #f4f1fa; }
+.menu-toggle i { background: #f4f1fa; }
+.mobile-nav { background: #100d17; border-color: var(--line); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
