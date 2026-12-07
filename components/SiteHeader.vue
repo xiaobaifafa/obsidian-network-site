@@ -4,7 +4,7 @@ const menuOpen = ref(false)
 const { data: config } = usePublicSiteConfig()
 const { buildRegisterUrl } = useInviteCode()
 const registerHref = computed(() => buildRegisterUrl(config.value?.service.registerUrl))
-const { locale, theme, localePath, toggleLocale, toggleTheme } = useSitePreferences()
+const { locale, localePath, toggleLocale } = useSitePreferences()
 const workingLoginUrl = ref('')
 let probeSequence = 0
 watch(() => config.value?.service.loginDomains, async (domains) => {
@@ -28,7 +28,6 @@ const links = computed(() => locale.value === 'zh' ? [
   { label: 'Routes', to: localePath('/routes') }, { label: 'AI Services', to: localePath('/ai') }, { label: 'Global Network', to: localePath('/cross-border') }, { label: 'Streaming', to: localePath('/streaming') }, { label: 'Guides', to: localePath('/tutorials') }, { label: 'Help', to: localePath('/help') }
 ])
 watch(() => route.fullPath, () => { menuOpen.value = false })
-const themeLabel = computed(() => theme.value === 'system' ? (locale.value === 'zh' ? '切换到深色' : 'Switch to dark') : theme.value === 'dark' ? (locale.value === 'zh' ? '切换到浅色' : 'Switch to light') : (locale.value === 'zh' ? '恢复跟随系统' : 'Follow system'))
 </script>
 <template>
 <header class="site-header">
@@ -48,7 +47,6 @@ const themeLabel = computed(() => theme.value === 'system' ? (locale.value === '
       </div>
       <div class="preference-actions">
         <button type="button" class="preference-button locale-button" @click="toggleLocale" :aria-label="locale === 'zh' ? 'Switch language to English' : '切换语言为中文'">{{ locale === 'zh' ? 'EN' : '中' }}</button>
-        <button type="button" class="preference-button theme-button" @click="toggleTheme" :aria-label="themeLabel" :title="themeLabel"><span aria-hidden="true">{{ theme === 'dark' ? '☾' : theme === 'light' ? '☀' : '◐' }}</span></button>
       </div>
       <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="mobile-navigation" :aria-label="locale === 'zh' ? '切换导航' : 'Toggle navigation'" @click="menuOpen = !menuOpen"><i></i><i></i></button>
     </div>
