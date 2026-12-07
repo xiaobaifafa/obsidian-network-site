@@ -27,7 +27,7 @@ Nuxt 3 + Vue 3 + TypeScript 官网。导航、服务入口、注册入口、套�
 - `service.registerUrl`：XBoard 独立注册入口，当前为 `https://lxhei.top/#/register`。官网会把收到的 `code` 邀请码透传到该入口。
 - `service.plansApiPath`：官网 Nginx 反向代理的套餐接口路径，只填写路径，不填写后端域名。
 
-当前套餐反代路径为 `/gateway/x7k9/guest/plan/fetch`。服务端从 `site.url` 和 `service.plansApiPath` 组合上游地址，浏览器只请求本站 `/api/plans`，不会暴露 XBoard 后端域名。Node 请求使用 IPv4 优先的 HTTPS 连接，15 秒连接超时；套餐区域独立加载，失败不会阻塞首页。
+服务端从 `site.url` 和 `service.plansApiPath` 组合上游地址，浏览器只请求本站 `/api/plans`，不会暴露 XBoard 后端域名。Node 请求使用 IPv4 优先的 HTTPS 连接，15 秒连接超时；套餐区域独立加载，失败不会阻塞首页。
 
 生产环境优先读取项目根目录下的 `config/site-config.json`，其次才读取 `public/site-config.json` 和 `.output/public/site-config.json`。修改 `config/site-config.json` 中的登录、注册、购买入口后，无需重新构建；服务端接口每次请求都会重新读取该文件，通常刷新官网即可生效。该目录位于 `.output` 之外，重新构建不会覆盖它。若重新部署时整体替换项目目录，请保留原有 `config/site-config.json`。`site.url` 还参与构建期 SEO 配置；更换正式官网域名时仍建议重新构建。
 
