@@ -10,16 +10,15 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   app: {
     head: {
-      htmlAttrs: { lang: 'zh-CN', 'data-theme': 'system' },
+      htmlAttrs: { lang: 'zh-CN', 'data-theme': 'dark' },
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
-        { name: 'theme-color', content: '#f8f7fa' },
-        { name: 'color-scheme', content: 'light dark' },
+        { name: 'theme-color', content: '#07070b' },
+        { name: 'color-scheme', content: 'dark' },
         { name: 'format-detection', content: 'telephone=no' }
       ],
       link: [
-        // Prefer a real ICO for Chromium tab icons; PNG is the high-resolution fallback.
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico?v=20261126', sizes: 'any' },
         { rel: 'shortcut icon', type: 'image/x-icon', href: '/favicon.ico?v=20261126' },
         { rel: 'icon', type: 'image/png', href: '/favicon-20261126.png?v=2', sizes: '256x256' },
